@@ -12,37 +12,207 @@
     @media(max-width:380px){.main-wrapper{padding:10px 8px 20px;gap:8px}.top-controls{padding:7px 9px}.ctrl-btn{font-size:.72rem;padding:4px 8px}#code-container{padding:12px 10px 18px;max-height:60dvh;min-height:210px}.stage-block{padding:10px 11px}.dialog-body{padding:16px 12px}.btn-forgive,.btn-dodge{width:100%;font-size:.85rem;padding:9px 12px}}
     @media(max-height:600px){.start-card{padding:18px 16px}.heart-pulse{font-size:36px;margin-bottom:6px}.start-card p{margin-bottom:14px}#code-container{max-height:56dvh;min-height:180px}#final-card{max-height:74dvh;padding:16px 14px}}
   </style>
+  <style>
+    :root {
+      --bg-dark: #eef0fa;
+      --bg-glow: #fbfcff;
+      --editor-bg: rgba(255, 255, 255, .94);
+      --editor-border: rgba(101, 116, 190, .22);
+      --neon-pink: #6678d8;
+      --neon-rose: #566cc7;
+      --neon-gold: #9a7138;
+      --neon-mint: #7380c2;
+      --text-main: #30364c;
+      --text-muted: #727b96;
+    }
+
+    html, body {
+      background: radial-gradient(ellipse at 50% 8%, #fff 0%, #f5f6fd 52%, #e8ebf8 100%);
+      color: var(--text-main);
+    }
+
+    #particles { opacity: .48; }
+
+    #start-screen {
+      background: radial-gradient(circle at center, rgba(250, 251, 255, .96), rgba(235, 238, 250, .98));
+    }
+
+    .start-card {
+      background: rgba(255, 255, 255, .94);
+      border-color: rgba(103, 119, 196, .25);
+      box-shadow: 0 18px 55px rgba(83, 101, 173, .14);
+    }
+
+    .start-card h1, .dialog-body h3 { color: #30364c; }
+    .start-card p, .dialog-body p { color: #727b96; }
+
+    .btn-primary, .btn-forgive {
+      background: linear-gradient(135deg, #6176d5, #8899ed);
+      box-shadow: 0 6px 20px rgba(91, 111, 201, .24);
+    }
+
+    .top-controls {
+      background: rgba(255, 255, 255, .82);
+      border-color: rgba(101, 116, 190, .2);
+      box-shadow: 0 8px 26px rgba(74, 88, 147, .06);
+    }
+
+    .brand-tag, .file-tab, .dialog-bar { color: #566cc7; }
+
+    .ctrl-btn {
+      background: #f0f2fc;
+      border-color: #dce1f6;
+      color: #465175;
+    }
+
+    .ctrl-btn:hover:not(:disabled) {
+      background: #e6eafd;
+      border-color: #bfc9f1;
+    }
+
+    .ctrl-btn.active {
+      background: #6678d8;
+      border-color: #6678d8;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(91, 111, 201, .2);
+    }
+
+    .ctrl-btn:disabled {
+      cursor: not-allowed;
+      opacity: .58;
+    }
+
+    .editor-window {
+      box-shadow: 0 18px 45px rgba(67, 79, 132, .12);
+    }
+
+    .editor-header {
+      background: #f4f5fc;
+      border-bottom-color: #e7e9f4;
+    }
+
+    .file-tab { background: #e9ecfa; }
+    #code-container::-webkit-scrollbar-thumb { background: #c4ccef; }
+
+    .stage-block {
+      background: rgba(239, 241, 252, .68);
+      border-color: #e0e4f5;
+    }
+
+    .code-tag { color: #6176bd; }
+
+    .cursor {
+      background: #7185e2;
+      box-shadow: 0 0 8px rgba(113, 133, 226, .35);
+    }
+
+    #dialog-overlay { background: rgba(43, 52, 88, .3); }
+
+    .dialog-box {
+      background: #fff;
+      border-color: #dfe3f4;
+      box-shadow: 0 20px 55px rgba(56, 68, 122, .16);
+    }
+
+    .dialog-bar { background: #f0f2fc; }
+
+    .btn-dodge {
+      background: #f3f4fb;
+      color: #646d86;
+      border-color: #dfe2ee;
+    }
+
+    #final-card {
+      background: linear-gradient(160deg, rgba(255, 255, 255, .98), rgba(244, 246, 254, .98));
+      border-color: rgba(154, 113, 56, .28);
+      box-shadow: 0 16px 45px rgba(67, 79, 132, .12);
+    }
+
+    #final-card h2 { color: #6a75bd; }
+    #final-card p { color: #4a5065; }
+
+    .promise-badge {
+      background: #f3f0e9;
+      border-color: #e5d8c2;
+      color: #876336;
+    }
+
+    .control-buttons { gap: 7px; }
+
+    .music-picker {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-height: 34px;
+      cursor: pointer;
+    }
+
+    .music-picker input {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      clip-path: inset(50%);
+      border: 0;
+    }
+
+    .music-picker:focus-within {
+      outline: 2px solid #7185e2;
+      outline-offset: 2px;
+    }
+
+    #audio-status {
+      width: 100%;
+      color: #727b96;
+      font-size: .78rem;
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    @media (max-width: 560px) {
+      .top-controls { align-items: flex-start; }
+      .control-buttons { width: 100%; }
+      .ctrl-btn, .music-picker { min-height: 36px; }
+      #audio-status { font-size: .74rem; }
+    }
+  </style>
 </head>
 <body>
   <canvas id="particles"></canvas>
-  <div id="start-screen"><div class="start-card"><div class="heart-pulse">❤️</div><h1>آسف يا منونتي</h1><p>علّي الصوت شوية واضغطي تحت..<br />أنا اللي جاي أصالحك المرة دي من كل قلبي.</p><button class="btn-primary" id="start-btn">افتحي الرسالة ✨</button></div></div>
+  <div id="start-screen"><div class="start-card"><div class="heart-pulse">❤️</div><h1>آسف يا منونتي</h1><p>افتحي الرسالة، واختاري أغنيتك من جهازك لو حابة تسمعيها.<br />أنا اللي جاي أصالحك المرة دي من كل قلبي.</p><button class="btn-primary" id="start-btn">افتحي الرسالة ✨</button></div></div>
   <div class="main-wrapper">
-    <div class="top-controls"><div class="brand-tag"><span>●</span> sorry_mona.js</div><div class="control-buttons"><button class="ctrl-btn" id="speed-btn" title="تغيير سرعة الكتابة">⚡ تسريع الكتابة</button><button class="ctrl-btn" id="music-btn" title="تشغيل أو إيقاف الصوت">🎵 الصوت: شغال</button><button class="ctrl-btn" id="skip-btn" title="عرض باقي الرسالة">⏭️ تخطي</button></div></div>
+    <div class="top-controls"><div class="brand-tag"><span>●</span> sorry_mona.js</div><div class="control-buttons"><button class="ctrl-btn" id="speed-btn" title="تغيير سرعة الكتابة">⚡ تسريع الكتابة</button><label class="ctrl-btn music-picker" for="audio-file">🎵 اختاري أغنيتك<input id="audio-file" type="file" accept="audio/*" aria-label="اختاري أغنية من جهازك" /></label><button class="ctrl-btn" id="music-btn" title="تشغيل أو إيقاف الأغنية المختارة" aria-label="تشغيل أو إيقاف الأغنية المختارة" disabled>▶️ تشغيل الأغنية</button><button class="ctrl-btn" id="skip-btn" title="عرض باقي الرسالة">⏭️ تخطي</button></div><div id="audio-status" role="status" aria-live="polite">اختاري أغنية من جهازك لتشغيلها. الأغنية بتفضل على جهازك.</div></div>
     <div class="editor-window"><div class="editor-header"><div class="dots"><span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span></div><div class="file-tab" id="active-tab">01_im_sorry.js</div></div><div id="code-container"></div></div>
     <div id="final-card"><h2>حقك عليا يا منونتي ❤️</h2><p>أنا آسف على اللي ضايقك، ومش بطلب منك تنسي أو تسامحيني بسرعة. هحاول أصلّح غلطتي وأثبتلك التغيير بتصرفاتي. أتمنى نكمل سوا، وهحترم إحساسك ووقتك.</p><div class="promise-badge">💍 إن شاء الله بإذن الله هنخطب وهنتجوز قريب</div></div>
   </div>
   <div id="dialog-overlay"><div class="dialog-box"><div class="dialog-bar"><span>from_me_to_mona.exe</span><span>♥</span></div><div class="dialog-body"><h3>أنا اللي بعتذرلك يا منونتي ❤️</h3><p>أنا آسف إني ضايقتك. مفيش مبرر لعصبيتي، وعايز أصلّح اللي حصل. تحبي نتكلم؟</p><div class="dialog-actions"><button class="btn-forgive" id="forgive-btn">مستعدة نتكلم ❤️</button><button class="btn-dodge" id="dodge-btn">لسه زعلانة</button></div></div></div></div>
+  <audio id="background-audio" loop preload="none"></audio>
   <script>
-    const CUSTOM_AUDIO_FILE='song.mp3';
     let baseTypingDelay=45;const fastTypingDelay=18;let isFastMode=false;let skipRequested=false;
     const stages=[
       {tab:'01_im_sorry.js',tag:'// 01. أنا آسف على كل خطأ وعصبية ونفسنة',text:'يا منونتي، أنا آسف من قلبي على أي خطأ مني ضايقك، وعلى عصبيتي وطريقتي في الكلام.\nمفيش مبرر إني أضايقك. هحاول أسمعك وأهدي قبل ما أرد، والأهم أثبتلك ده بتصرفاتي.'},
       {tab:'02_i_changed.md',tag:'// 02. الحمد لله متغير وبقيت أحسن بكتير',text:'عاوزك تعرفي إن أنا الحمد لله متغير وبقيت أحسن بكتير، وبتعلم من كل لحظة عشان أكون أحسن عشانك وعشاننا.\nما بقتش إنسان رخم زي ما كنت ساعات بشد في الكلام، وبقيت أهدى وأفهمك أكتر، لأنك تستاهلي مني كل حاجة حلوة ومريحة.'},
       {tab:'03_together_forever.js',tag:'// 03. دايماً لبعض.. وهنخطب ونتجوز بإذن الله',text:'أنا اللي بعتذرلك عن المشاكل اللي حصلت، ومش بطلب منك تنسي أو تسامحيني بسرعة.\nأتمنى نصلح اللي بينا ونكمل سوا، وهحترم إحساسك ووقتك. وإن شاء الله نبني مستقبلنا مع بعض خطوة خطوة.'}
     ];
-    const startScreen=document.getElementById('start-screen'),startBtn=document.getElementById('start-btn'),codeContainer=document.getElementById('code-container'),activeTab=document.getElementById('active-tab'),speedBtn=document.getElementById('speed-btn'),musicBtn=document.getElementById('music-btn'),skipBtn=document.getElementById('skip-btn'),dialogOverlay=document.getElementById('dialog-overlay'),forgiveBtn=document.getElementById('forgive-btn'),dodgeBtn=document.getElementById('dodge-btn'),finalCard=document.getElementById('final-card');
-    const bgAudio=new Audio(CUSTOM_AUDIO_FILE);bgAudio.loop=true;bgAudio.preload='auto';let useFallbackSynth=false,audioCtx=null,isAudioActive=false,noteIndex=0;
-    const fallbackNotes=[261.63,329.63,392,493.88,220,261.63,329.63,392,174.61,220,261.63,349.23,196,246.94,293.66,392];
-    function playFallbackNote(){if(!audioCtx||!isAudioActive||!useFallbackSynth)return;const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.setValueAtTime(fallbackNotes[noteIndex++%fallbackNotes.length],now);gain.gain.setValueAtTime(.001,now);gain.gain.exponentialRampToValueAtTime(.055,now+.08);gain.gain.exponentialRampToValueAtTime(.0008,now+1.4);osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+1.45)}
-    setInterval(playFallbackNote,780);
-    async function startBackgroundAudio(){isAudioActive=true;musicBtn.textContent='🎵 الصوت: شغال';try{await bgAudio.play();useFallbackSynth=false}catch(err){useFallbackSynth=true;if(!audioCtx){const AudioContext=window.AudioContext||window.webkitAudioContext;audioCtx=new AudioContext()}if(audioCtx.state==='suspended')await audioCtx.resume();playFallbackNote()}}
-    function toggleAudio(){if(!isAudioActive){startBackgroundAudio();return}isAudioActive=false;bgAudio.pause();musicBtn.textContent='🔇 الصوت: مكتوم'}
-    musicBtn.addEventListener('click',toggleAudio);
+    const startScreen=document.getElementById('start-screen'),startBtn=document.getElementById('start-btn'),codeContainer=document.getElementById('code-container'),activeTab=document.getElementById('active-tab'),speedBtn=document.getElementById('speed-btn'),musicBtn=document.getElementById('music-btn'),audioFileInput=document.getElementById('audio-file'),audioStatus=document.getElementById('audio-status'),skipBtn=document.getElementById('skip-btn'),dialogOverlay=document.getElementById('dialog-overlay'),forgiveBtn=document.getElementById('forgive-btn'),dodgeBtn=document.getElementById('dodge-btn'),finalCard=document.getElementById('final-card');
+    const bgAudio=document.getElementById('background-audio');let currentAudioUrl=null,selectedAudioName='';
+    function updateAudioControl(){musicBtn.disabled=!currentAudioUrl;musicBtn.textContent=bgAudio.paused?'▶️ تشغيل الأغنية':'⏸️ إيقاف الأغنية'}
+    function releaseCurrentAudio(){bgAudio.pause();bgAudio.removeAttribute('src');bgAudio.load();if(currentAudioUrl)URL.revokeObjectURL(currentAudioUrl);currentAudioUrl=null}
+    audioFileInput.addEventListener('change',()=>{const file=audioFileInput.files&&audioFileInput.files[0];if(!file)return;if(file.type&&!file.type.startsWith('audio/')){audioStatus.textContent='الملف المختار مش ملف صوتي. اختاري ملفاً صوتياً تاني.';audioFileInput.value='';return}releaseCurrentAudio();selectedAudioName=file.name;currentAudioUrl=URL.createObjectURL(file);bgAudio.src=currentAudioUrl;bgAudio.load();audioStatus.textContent=`تم اختيار: ${selectedAudioName}. اضغطي تشغيل لما تكوني جاهزة.`;updateAudioControl()});
+    musicBtn.addEventListener('click',async()=>{if(!currentAudioUrl)return;if(bgAudio.paused){try{await bgAudio.play()}catch(err){audioStatus.textContent='تعذر تشغيل الأغنية. جربي ملفاً صوتياً تاني.'}}else{bgAudio.pause()}updateAudioControl()});
+    bgAudio.addEventListener('play',()=>{audioStatus.textContent=`🎶 بتتسمع دلوقتي: ${selectedAudioName}`;updateAudioControl()});
+    bgAudio.addEventListener('pause',()=>{if(currentAudioUrl)audioStatus.textContent=`الأغنية المختارة: ${selectedAudioName}`;updateAudioControl()});
+    bgAudio.addEventListener('error',()=>{if(currentAudioUrl)audioStatus.textContent='مش قادرين نشغّل الملف ده. اختاري صيغة صوتية تانية.'});
+    window.addEventListener('pagehide',releaseCurrentAudio);
     speedBtn.addEventListener('click',()=>{isFastMode=!isFastMode;speedBtn.classList.toggle('active',isFastMode);speedBtn.textContent=isFastMode?'🐢 سرعة عادية':'⚡ تسريع الكتابة'});
     skipBtn.addEventListener('click',()=>{skipRequested=true});
     function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
     async function runStory(){for(let i=0;i<stages.length;i++){const stage=stages[i];activeTab.textContent=stage.tab;const block=document.createElement('div');block.className='stage-block';const tagEl=document.createElement('div');tagEl.className='code-tag';tagEl.textContent=stage.tag;const textEl=document.createElement('div');textEl.className='message-text';const cursorEl=document.createElement('span');cursorEl.className='cursor';block.appendChild(tagEl);block.appendChild(textEl);textEl.appendChild(cursorEl);codeContainer.appendChild(block);const chars=Array.from(stage.text);let currentText='';for(let c=0;c<chars.length;c++){if(skipRequested){currentText=stage.text;textEl.textContent=currentText;break}currentText+=chars[c];textEl.textContent=currentText;textEl.appendChild(cursorEl);codeContainer.scrollTop=codeContainer.scrollHeight;const delay=isFastMode?fastTypingDelay:baseTypingDelay;const extraPause=(chars[c]==='\n'||chars[c]==='.')?delay*3:0;await sleep(delay+extraPause)}if(cursorEl.parentNode)cursorEl.remove();codeContainer.scrollTop=codeContainer.scrollHeight;if(!skipRequested)await sleep(650)}await sleep(400);dialogOverlay.classList.add('show')}
-    startBtn.addEventListener('click',()=>{startScreen.classList.add('hidden');startBackgroundAudio();runStory()});
+    startBtn.addEventListener('click',()=>{startScreen.classList.add('hidden');runStory()});
     let dodgeCount=0;
     function handleDodge(e){if(dodgeCount>=4){dodgeBtn.textContent='خلاص مسامحاك ❤️';dodgeBtn.style.transform='translate(0, 0)';dodgeBtn.style.background='linear-gradient(135deg, #ff4d8d, #ff7aa8)';dodgeBtn.style.color='#fff';dodgeBtn.onclick=finishReconciliation;return}if(e)e.preventDefault();dodgeCount++;const maxX=Math.min(70,window.innerWidth*.18),maxY=28,randX=(Math.random()*2-1)*maxX,randY=(Math.random()*2-1)*maxY;dodgeBtn.style.transform=`translate(${randX.toFixed(0)}px, ${randY.toFixed(0)}px)`}
     dodgeBtn.addEventListener('mouseenter',handleDodge);dodgeBtn.addEventListener('touchstart',handleDodge,{passive:false});dodgeBtn.addEventListener('click',handleDodge);
@@ -52,7 +222,7 @@
     const canvas=document.getElementById('particles'),ctx=canvas.getContext('2d');let particles=[];
     function resizeCanvas(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}window.addEventListener('resize',resizeCanvas);resizeCanvas();
     for(let i=0;i<36;i++)particles.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2.2+.6,dx:(Math.random()-.5)*.35,dy:-Math.random()*.45-.15,alpha:Math.random()*.6+.2});
-    function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.x+=p.dx;p.y+=p.dy;if(p.y<0)p.y=canvas.height;if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255, 115, 165, ${p.alpha})`;ctx.fill()});requestAnimationFrame(animateParticles)}animateParticles();
+    function animateParticles(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach(p=>{p.x+=p.dx;p.y+=p.dy;if(p.y<0)p.y=canvas.height;if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(111, 127, 207, ${p.alpha})`;ctx.fill()});requestAnimationFrame(animateParticles)}animateParticles();
   </script>
 </body>
 </html>
